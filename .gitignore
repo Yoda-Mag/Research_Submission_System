@@ -1,0 +1,16 @@
+# Build artifacts
+out/
+bin/
+target/
+build/
+*.class
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# VS Code (keep settings.json but ignore everything else)
+.vscode/*
+!.vscode/settings.json
