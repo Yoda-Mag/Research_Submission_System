@@ -1,15 +1,16 @@
 package com.submissionsystem.model;
 
 /**
- * Represents the data payload submitted by the Researcher.
+ * Plain data object representing a submitted research output.
+ * Unchanged from baseline.
  */
 public class SubmissionData {
 
-    private String submissionId;
-    private String title;
-    private String content;
-    private String format;   // e.g. "PDF", "DOCX"
-    private Researcher researcher;
+    private final String submissionId;
+    private final String title;
+    private final String content;
+    private final String format;
+    private final Researcher researcher;
 
     public SubmissionData(String submissionId, String title, String content,
                           String format, Researcher researcher) {
