@@ -1,5 +1,6 @@
 package com.submissionsystem.model;
 
+import com.submissionsystem.benchmark.MethodCallTracker;
 import com.submissionsystem.service.EvaluationManager;
 
 /**
@@ -36,6 +37,7 @@ public class Reviewer {
      * Trace: EvaluationManager -> Reviewer : acceptAssignment(submissionId)
      */
     public void acceptAssignment(String submissionId) {
+        MethodCallTracker.record("Reviewer.acceptAssignment");
         this.currentAssignment = submissionId;
         this.currentWorkload++;
         System.out.println("[Reviewer:" + name + "] Accepted assignment for "
@@ -46,6 +48,7 @@ public class Reviewer {
      * Trace: Reviewer -> EvaluationManager : submitScore(score)
      */
     public double submitScore(double score, EvaluationManager evaluationManager) {
+        MethodCallTracker.record("Reviewer.submitScore");
         System.out.println("[Reviewer:" + name + "] Submitting score: " + score);
         evaluationManager.submitScore(score);
         return score;

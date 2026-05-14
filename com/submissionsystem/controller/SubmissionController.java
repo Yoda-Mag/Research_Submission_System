@@ -8,6 +8,7 @@ import com.submissionsystem.service.EvaluationManager;
 import com.submissionsystem.service.NotificationService;
 import com.submissionsystem.service.Validator;
 import com.submissionsystem.ui.UI;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 /**
  * Use-case controller for submission processing.
@@ -63,7 +64,8 @@ public class SubmissionController {
     }
 
     public void submit(SubmissionData data, UI ui) {
-        System.out.println("\n[SubmissionController] submit(" + data.getSubmissionId() + ")");
+        MethodCallTracker.record("SubmissionController.submit");
+        System.out.println("\n[SubmissionController] submit(" + data.getSubmissionId() + ");");
 
         boolean valid = validator.validateFormat(data);
 

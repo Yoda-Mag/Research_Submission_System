@@ -1,6 +1,7 @@
 package com.submissionsystem.service;
 
 import com.submissionsystem.decision.Action;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 /**
  * Notification service.
@@ -23,6 +24,7 @@ import com.submissionsystem.decision.Action;
 public class NotificationService {
 
     public void dispatch(Action action, String submissionId) {
+        MethodCallTracker.record("NotificationService.dispatch");
         System.out.println("[NotificationService] dispatch(" + action + ") for " + submissionId);
 
         switch (action) {

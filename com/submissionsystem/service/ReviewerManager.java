@@ -3,7 +3,7 @@ package com.submissionsystem.service;
 import com.submissionsystem.model.Reviewer;
 import com.submissionsystem.model.SubmissionData;
 import com.submissionsystem.persistence.Database;
-
+import com.submissionsystem.benchmark.MethodCallTracker;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,6 +40,7 @@ public class ReviewerManager {
     }
 
     public List<Reviewer> getAvailableReviewers(SubmissionData submission) {
+        MethodCallTracker.record("ReviewerManager.getAvailableReviewers");
         System.out.println("[ReviewerManager] getAvailableReviewers() called");
 
         List<Reviewer> reviewerList = database.fetchReviewers();

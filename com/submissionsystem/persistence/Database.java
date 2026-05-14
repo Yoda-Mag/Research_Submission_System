@@ -1,5 +1,6 @@
 package com.submissionsystem.persistence;
 
+import com.submissionsystem.benchmark.SqlTracker;
 import com.submissionsystem.model.Reviewer;
 import com.submissionsystem.model.SubmissionData;
 
@@ -24,6 +25,10 @@ import java.util.List;
  *   - saveSubmission(data)  -> persists submission, returns confirmation
  *   - fetchReviewers()      -> returns reviewer list
  *   - saveScore(score)      -> persists a score
+ *
+ * BENCHMARK INSTRUMENTATION:
+ *   Each persistence operation increments a counter in SqlTracker so the
+ *   benchmark harness can measure SQL round-trip volume per design.
  */
 public class Database {
 
@@ -117,6 +122,7 @@ public class Database {
                 "format=VALUES(format), researcher_id=VALUES(researcher_id), " +
                 "researcher_name=VALUES(researcher_name)";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            SqlTracker.recordInsert();
             ps.setString(1, data.getSubmissionId());
             ps.setString(2, data.getTitle());
             ps.setString(3, data.getContent());
@@ -137,6 +143,7 @@ public class Database {
         String sql = "SELECT reviewer_id, name, expertise, current_workload FROM reviewers";
         try (Statement stmt = connection.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
+            SqlTracker.recordSelect();
             while (rs.next()) {
                 reviewers.add(new Reviewer(
                     rs.getString("reviewer_id"),
@@ -155,6 +162,7 @@ public class Database {
     public void saveScore(double score) {
         String sql = "INSERT INTO scores (score) VALUES (?)";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            SqlTracker.recordInsert();
             ps.setDouble(1, score);
             ps.executeUpdate();
             System.out.println("[Database] Saved score: " + score);
@@ -166,11 +174,33 @@ public class Database {
     public void updateReviewerWorkload(String reviewerId, int newWorkload) {
         String sql = "UPDATE reviewers SET current_workload = ? WHERE reviewer_id = ?";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            SqlTracker.recordUpdate();
             ps.setInt(1, newWorkload);
             ps.setString(2, reviewerId);
             ps.executeUpdate();
         } catch (SQLException e) {
             throw new RuntimeException("[Database] updateReviewerWorkload failed", e);
+        }
+    }
+
+    /**
+     * Resets reviewer workloads to their seed values.
+     * Used by the benchmark harness between iterations to ensure each
+     * iteration measures the same workflow (not an early-exit path).
+     */
+    public void resetReviewerWorkloadsForBenchmark() {
+        String sql =
+            "UPDATE reviewers SET current_workload = CASE " +
+            "  WHEN reviewer_id = 'R001' THEN 2 " +
+            "  WHEN reviewer_id = 'R002' THEN 1 " +
+            "  WHEN reviewer_id = 'R003' THEN 3 " +
+            "  WHEN reviewer_id = 'R004' THEN 0 " +
+            "  WHEN reviewer_id = 'R005' THEN 1 " +
+            "END";
+        try (Statement stmt = connection.createStatement()) {
+            stmt.executeUpdate(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException("[Database] resetReviewerWorkloadsForBenchmark failed", e);
         }
     }
 

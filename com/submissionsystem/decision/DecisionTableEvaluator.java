@@ -1,6 +1,7 @@
 package com.submissionsystem.decision;
 
 import com.submissionsystem.decision.DecisionRule.ConditionValue;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -72,6 +73,7 @@ public class DecisionTableEvaluator {
                            boolean consensusReached,
                            boolean averageAboveAccept,
                            boolean averageBelowReject) {
+        MethodCallTracker.record("DecisionTableEvaluator.evaluate");
 
         System.out.println("[DecisionTableEvaluator] evaluate("
                 + "C1=" + b(submissionValid)

@@ -1,7 +1,7 @@
 package com.submissionsystem.service;
 
 import com.submissionsystem.model.SubmissionData;
-
+import com.submissionsystem.benchmark.MethodCallTracker;
 /**
  * Validates the format and content of a submission.
  * Unchanged from baseline — its responsibility is already cohesive.
@@ -15,6 +15,7 @@ public class Validator {
     private static final String[] ACCEPTED_FORMATS = {"PDF", "DOCX", "DOC", "TXT"};
 
     public boolean validateFormat(SubmissionData data) {
+        MethodCallTracker.record("Validator.validateFormat");
         System.out.println("[Validator] Validating submission: " + data.getSubmissionId());
 
         if (data.getTitle() == null || data.getTitle().trim().isEmpty()) {

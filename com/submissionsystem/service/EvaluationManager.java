@@ -5,6 +5,7 @@ import com.submissionsystem.decision.DecisionTableEvaluator;
 import com.submissionsystem.model.Reviewer;
 import com.submissionsystem.model.SubmissionData;
 import com.submissionsystem.persistence.Database;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,6 +77,7 @@ public class EvaluationManager {
      * computation, decision table lookup, notification dispatch.
      */
     public void processSubmission(SubmissionData data) {
+        MethodCallTracker.record("EvaluationManager.processSubmission");
         System.out.println("[EvaluationManager] processSubmission(" + data.getSubmissionId() + ")");
         scores.clear();
 
@@ -123,7 +125,8 @@ public class EvaluationManager {
      * Trace: Reviewer -> EvaluationManager : submitScore(score)
      */
     public void submitScore(double score) {
-        System.out.println("[EvaluationManager] submitScore(" + score + ") received");
+        MethodCallTracker.record("EvaluationManager.submitScore");
+        System.out.println("[EvaluationManager] submitScore(" + score + ") received;");
         scores.add(score);
     }
 
