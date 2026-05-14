@@ -1,6 +1,7 @@
 package com.submissionsystem.model;
 
 import com.submissionsystem.service.EvaluationManager;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 /**
  * Represents a Reviewer participant in the sequence diagram.
@@ -28,6 +29,7 @@ public class Reviewer {
      * forwards it to the EvaluationManager.
      */
     public double submitScore(double score, EvaluationManager evaluationManager) {
+        MethodCallTracker.record("Reviewer.submitScore");
         System.out.println("[Reviewer:" + name + "] Submitting score: " + score);
         evaluationManager.submitScore(score);
         return score;

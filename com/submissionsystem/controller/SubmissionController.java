@@ -3,6 +3,7 @@ package com.submissionsystem.controller;
 import com.submissionsystem.model.Reviewer;
 import com.submissionsystem.model.SubmissionData;
 import com.submissionsystem.service.*;
+import com.submissionsystem.benchmark.MethodCallTracker;
 import com.submissionsystem.ui.UI;
 
 import java.util.List;
@@ -57,6 +58,7 @@ public class SubmissionController {
      * Trace: UI -> SubmissionController : submit(data)
      */
     public void submit(SubmissionData data, UI ui) {
+        MethodCallTracker.record("SubmissionController.submit");
         System.out.println("\n[SubmissionController] submit() called for: " + data);
 
         // Trace: SubmissionController -> Validator : validateFormat(data)

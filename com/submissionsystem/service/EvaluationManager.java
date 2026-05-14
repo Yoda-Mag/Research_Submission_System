@@ -1,5 +1,6 @@
 package com.submissionsystem.service;
 
+import com.submissionsystem.benchmark.MethodCallTracker;
 import com.submissionsystem.model.Reviewer;
 
 import java.util.ArrayList;
@@ -52,6 +53,7 @@ public class EvaluationManager {
      * Trace: SubmissionController -> EvaluationManager : startEvaluation()
      */
     public void startEvaluation(List<Reviewer> assignedReviewers, String submissionId) {
+        MethodCallTracker.record("EvaluationManager.startEvaluation");
         System.out.println("[EvaluationManager] startEvaluation() called");
         scores.clear();
 
@@ -86,6 +88,7 @@ public class EvaluationManager {
      * Trace: Reviewer -> EvaluationManager : submitScore(score)
      */
     public void submitScore(double score) {
+        MethodCallTracker.record("EvaluationManager.submitScore");
         System.out.println("[EvaluationManager] submitScore(" + score + ") received");
         scores.add(score);
     }
@@ -94,6 +97,7 @@ public class EvaluationManager {
      * Trace: EvaluationManager -> EvaluationManager : calculateAverage()
      */
     private double calculateAverage() {
+        MethodCallTracker.record("EvaluationManager.calculateAverage");
         System.out.println("[EvaluationManager] calculateAverage() — " + scores.size() + " scores");
         if (scores.isEmpty()) return 0.0;
         double sum = 0.0;
@@ -110,6 +114,7 @@ public class EvaluationManager {
      * calculateAverage() was already called — intentional redundancy.
      */
     private boolean checkConsensus() {
+        MethodCallTracker.record("EvaluationManager.checkConsensus");
         System.out.println("[EvaluationManager] checkConsensus()");
         if (scores.size() < 2) {
             System.out.println("[EvaluationManager]   Too few scores — consensus assumed");
@@ -140,6 +145,7 @@ public class EvaluationManager {
      *   alt [revision]  -> EvaluationManager -> NotificationService : notifyRevision()
      */
     private void applyRules(double average, boolean consensus, String submissionId) {
+        MethodCallTracker.record("EvaluationManager.applyRules");
         System.out.println("[EvaluationManager] applyRules(average=" + average
                 + ", consensus=" + consensus + ")");
 

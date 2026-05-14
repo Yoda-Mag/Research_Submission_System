@@ -1,6 +1,7 @@
 package com.submissionsystem.service;
 
 import com.submissionsystem.model.SubmissionData;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 /**
  * Represents the Validator lifeline in the sequence diagram.
@@ -23,6 +24,7 @@ public class Validator {
      * @return true if valid, false if invalid
      */
     public boolean validateFormat(SubmissionData data) {
+        MethodCallTracker.record("Validator.validateFormat");
         System.out.println("[Validator] Validating format for submission: " + data.getSubmissionId());
 
         if (data == null) {

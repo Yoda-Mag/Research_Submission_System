@@ -1,5 +1,7 @@
 package com.submissionsystem.service;
 
+import com.submissionsystem.benchmark.MethodCallTracker;
+
 /**
  * Represents the NotificationService lifeline in the sequence diagram.
  *
@@ -30,6 +32,7 @@ public class NotificationService {
      * @return outcome message returned to EvaluationManager, then SubmissionController, then UI
      */
     public String notifyAcceptance(String submissionId) {
+        MethodCallTracker.record("NotificationService.notifyAcceptance");
         String outcome = "ACCEPTED: Submission " + submissionId
                 + " has been accepted. Congratulations!";
         System.out.println("[NotificationService] notifyAcceptance() — " + outcome);
@@ -43,6 +46,7 @@ public class NotificationService {
      * @return outcome message returned to EvaluationManager, then SubmissionController, then UI
      */
     public String notifyRejection(String submissionId) {
+        MethodCallTracker.record("NotificationService.notifyRejection");
         String outcome = "REJECTED: Submission " + submissionId
                 + " did not meet the required standards.";
         System.out.println("[NotificationService] notifyRejection() — " + outcome);
@@ -56,6 +60,7 @@ public class NotificationService {
      * @return outcome message returned to EvaluationManager, then SubmissionController, then UI
      */
     public String notifyRevision(String submissionId) {
+        MethodCallTracker.record("NotificationService.notifyRevision");
         String outcome = "REVISION REQUIRED: Submission " + submissionId
                 + " requires revisions before it can be accepted.";
         System.out.println("[NotificationService] notifyRevision() — " + outcome);

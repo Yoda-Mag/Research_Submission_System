@@ -2,6 +2,7 @@ package com.submissionsystem.service;
 
 import com.submissionsystem.model.Reviewer;
 import com.submissionsystem.model.SubmissionData;
+import com.submissionsystem.benchmark.SqlTracker;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -117,6 +118,7 @@ public class Database {
                 "format=VALUES(format), researcher_id=VALUES(researcher_id), " +
                 "researcher_name=VALUES(researcher_name)";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            SqlTracker.recordInsert();
             ps.setString(1, data.getSubmissionId());
             ps.setString(2, data.getTitle());
             ps.setString(3, data.getContent());
@@ -141,6 +143,7 @@ public class Database {
         String sql = "SELECT reviewer_id, name, expertise, current_workload FROM reviewers";
         try (Statement stmt = connection.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
+            SqlTracker.recordSelect();
             while (rs.next()) {
                 reviewers.add(new Reviewer(
                     rs.getString("reviewer_id"),
@@ -162,11 +165,31 @@ public class Database {
     public void saveScore(double score) {
         String sql = "INSERT INTO scores (score) VALUES (?)";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            SqlTracker.recordInsert();
             ps.setDouble(1, score);
             ps.executeUpdate();
             System.out.println("[Database] Saving score: " + score);
         } catch (SQLException e) {
             throw new RuntimeException("[Database] saveScore failed", e);
+        }
+    }
+
+    /**
+     * Resets reviewer workloads to seed values. Benchmark infrastructure.
+     */
+    public void resetReviewerWorkloadsForBenchmark() {
+        String sql =
+            "UPDATE reviewers SET current_workload = CASE " +
+            "  WHEN reviewer_id = 'R001' THEN 2 " +
+            "  WHEN reviewer_id = 'R002' THEN 1 " +
+            "  WHEN reviewer_id = 'R003' THEN 3 " +
+            "  WHEN reviewer_id = 'R004' THEN 0 " +
+            "  WHEN reviewer_id = 'R005' THEN 1 " +
+            "END";
+        try (Statement stmt = connection.createStatement()) {
+            stmt.executeUpdate(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException("[Database] resetReviewerWorkloadsForBenchmark failed", e);
         }
     }
 

@@ -2,6 +2,7 @@ package com.submissionsystem.service;
 
 import com.submissionsystem.model.Reviewer;
 import com.submissionsystem.model.SubmissionData;
+import com.submissionsystem.benchmark.MethodCallTracker;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,6 +42,7 @@ public class ReviewerManager {
      *        SubmissionController <- ReviewerManager : filteredReviewers
      */
     public List<Reviewer> getAvailableReviewers(SubmissionData submission) {
+        MethodCallTracker.record("ReviewerManager.getAvailableReviewers");
         System.out.println("[ReviewerManager] getAvailableReviewers() called");
 
         // Trace: ReviewerManager -> Database : fetchReviewers()
@@ -66,6 +68,7 @@ public class ReviewerManager {
      * inefficiency preserved from the original design.
      */
     private List<Reviewer> filterConflicts(List<Reviewer> reviewerList, SubmissionData submission) {
+        MethodCallTracker.record("ReviewerManager.filterConflicts");
         System.out.println("[ReviewerManager] filterConflicts(reviewerList) — checking "
                 + reviewerList.size() + " reviewers");
 
@@ -95,6 +98,7 @@ public class ReviewerManager {
      * as a separate pass even though it could be merged with filterConflicts.
      */
     private List<Reviewer> checkWorkload(List<Reviewer> reviewerList) {
+        MethodCallTracker.record("ReviewerManager.checkWorkload");
         System.out.println("[ReviewerManager] checkWorkload(reviewerList) — checking "
                 + reviewerList.size() + " reviewers");
 
@@ -119,6 +123,7 @@ public class ReviewerManager {
      *          ReviewerManager -> Reviewer             : (assignment)
      */
     public void assignReview(Reviewer reviewer, SubmissionData submission) {
+        MethodCallTracker.record("ReviewerManager.assignReview");
         System.out.println("[ReviewerManager] assignReview() — assigning "
                 + reviewer.getName() + " to submission " + submission.getSubmissionId());
         reviewer.incrementWorkload();
